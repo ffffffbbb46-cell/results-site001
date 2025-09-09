@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نتائج السادس الإعدادي 2025</title>
+  <style>
+    body {
+      font-family: "Arial", "Simplified Arabic", sans-serif;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 15px;
+      border-bottom: 3px solid #004080;
+    }
+    header img {
+      height: 70px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #004080;
+    }
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .search-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      padding: 12px;
+      width: 60%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+    .search-box button {
+      padding: 12px 20px;
+      border: none;
+      background-color: #004080;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: block;
+      margin: 10px auto;
+    }
+    .search-box button:hover {
+      background-color: #0066cc;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      display: none;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      font-size: 16px;
+    }
+    th {
+      background-color: #004080;
+      color: white;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Iraqi_Ministry_of_Education_logo.png" alt="شعار وزارة التربية">
+    <h1>وزارة التربية العراقية - نتائج السادس الإعدادي 2025 / الدور الأول</h1>
+  </header>
+
+  <div class="container">
+    <div class="search-box">
+      <input type="text" id="examNumber" placeholder="أدخل الرقم الامتحاني...">
+      <br>
+      <input type="text" id="studentName" placeholder="أدخل اسم الطالب الثلاثي أو الرباعي...">
+      <button onclick="showResult()">بحث</button>
+    </div>
+    <p id="errorMessage" class="error"></p>
+
+    <table id="resultTable">
+      <tr>
+        <th>الاسم</th>
+        <td id="nameCell"></td>
+      </tr>
+      <tr>
+        <th>الرقم الامتحاني</th>
+        <td id="examCell"></td>
+      </tr>
+      <tr>
+        <th>المحافظة</th>
+        <td id="cityCell"></td>
+      </tr>
+      <tr>
+        <th>المدرسة</th>
+        <td id="schoolCell"></td>
+      </tr>
+      <tr>
+        <th>الفرع</th>
+        <td id="sectionCell"></td>
+      </tr>
+      <tr>
+        <th>عدد المواد</th>
+        <td id="subjectCountCell"></td>
+      </tr>
+      <tr>
+        <th>المعدل</th>
+        <td id="averageCell"></td>
+      </tr>
+      <tr>
+        <th>الحالة</th>
+        <td id="statusCell" class="success"></td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    // بيانات الطالب لهذه الصفحة
+    const studentData = {
+      name: "مقتدى حميد مزيد ذهب",
+      examNumber: "123456",
+      city: "البصرة",
+      school: "إعدادية البصرة",
+      section: "علمي",
+      subjectCount: 7,
+      average: 77,
+      status: "ناجح"
+    };
+
+    function showResult() {
+      const nameInput = document.getElementById("studentName").value.trim();
+      const examInput = document.getElementById("examNumber").value.trim();
+      const resultTable = document.getElementById("resultTable");
+      const errorMessage = document.getElementById("errorMessage");
+
+      if (nameInput === studentData.name || examInput === studentData.examNumber) {
+        // عرض بيانات الطالب
+        document.getElementById("nameCell").textContent = studentData.name;
+        document.getElementById("examCell").textContent = studentData.examNumber;
+        document.getElementById("cityCell").textContent = studentData.city;
+        document.getElementById("schoolCell").textContent = studentData.school;
+        document.getElementById("sectionCell").textContent = studentData.section;
+        document.getElementById("subjectCountCell").textContent = studentData.subjectCount;
+        document.getElementById("averageCell").textContent = studentData.average;
+        document.getElementById("statusCell").textContent = studentData.status;
+
+        resultTable.style.display = "table";
+        errorMessage.textContent = "";
+      } else {
+        resultTable.style.display = "none";
+        errorMessage.textContent = "❌ لم يتم العثور على بيانات مطابقة.";
+      }
+    }
+
+    // إخفاء الجدول عند بداية الصفحة
+    window.onload = function() {
+      document.getElementById("resultTable").style.display = "none";
+    }
+  </script>
+</body>
+</html>
